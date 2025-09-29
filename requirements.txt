@@ -14,8 +14,8 @@ Pillow
 pyyaml
 tqdm
 
-# 遗传算法 (示例)
-deap
+# 遗传算法
+pygad
 
 # 可视化与 Notebook
 matplotlib

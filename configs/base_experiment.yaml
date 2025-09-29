@@ -1,0 +1,39 @@
+# configs/base_experiment.yaml
+
+# General settings (shared by both modes)
+experiment_name: "deit_base_patch_reordering_v1" # 用于创建结果文件夹
+model_name: 'deit_base_patch16_224'
+device: 'cuda'
+
+# GA parameters (shared by both modes)
+ga_params:
+  num_generations: 50
+  sol_per_pop: 20
+  num_parents_mating: 10
+  mutation_probability: 0.1
+
+# -----------------------------------------------------------------
+# Mode 1: Single Image Settings
+single_image_settings:
+  enabled: true # 可选，用于默认模式
+  image_path: './path/to/your/cat_image.jpg'
+  # ImageNet label for "tabby cat". 你需要为你的图片提供正确的标签
+  true_label: 281 
+
+# -----------------------------------------------------------------
+# Mode 2: Dataset Settings
+dataset_settings:
+  enabled: false
+  # 数据集根目录, 假设是ImageNet验证集格式: .../val/n01440764/ILSVRC2012_val_00002138.JPEG
+  dataset_path: '/path/to/imagenet/val' 
+  # 每次实验要处理的图片数量 (例如, -1 代表全部)
+  num_images_to_process: 10
+  # 是否随机抽取图片
+  shuffle: true
+  # ImageNet的类别映射文件 (从 synset id 'n...' 到 类别索引 0-999)
+  # 如果你的数据集文件夹名就是类别索引，则不需要这个
+  class_mapping_file: './path/to/imagenet_class_index.json' # 可选
+
+# -----------------------------------------------------------------
+# Output settings
+output_base_dir: './results/'
