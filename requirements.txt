@@ -1,0 +1,23 @@
+# 核心深度学习库
+torch
+torchvision
+timm
+
+# 科学计算与数据处理
+numpy
+pandas
+scikit-learn
+opencv-python-headless
+Pillow
+
+# 配置文件与工具
+pyyaml
+tqdm
+
+# 遗传算法 (示例)
+deap
+
+# 可视化与 Notebook
+matplotlib
+seaborn
+jupyterlab
