@@ -1,0 +1,3 @@
+[submodule "libs/GeneticAlgorithmPython"]
+	path = libs/GeneticAlgorithmPython
+	url = https://github.com/isleep-59/GeneticAlgorithmPython.git
