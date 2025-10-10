@@ -6,7 +6,7 @@ import pygad
 import numpy as np
 
 # 导入你的自定义算子
-from .custom_ops import ordered_crossover, swap_mutation
+from .custom_ops import pmx_crossover
 
 class GAOptimizer:
     def __init__(self, patch_manager, vit_evaluator, image_pil, true_label, ga_params, output_dir):
@@ -51,7 +51,7 @@ class GAOptimizer:
             parent_selection_type="sss",
             keep_parents=1,
             # 使用自定义的交叉和变异
-            crossover_type=ordered_crossover,
+            crossover_type=pmx_crossover,
             mutation_type=swap_mutation,
             mutation_probability=self.ga_params['mutation_probability'],
             # 可以添加回调函数来打印更详细的log
