@@ -75,9 +75,10 @@ def pmx_crossover(parents, offspring_size, ga_instance):
                 gene = mapping2[gene] # 根据映射关系找到新的基因
             child2[i] = gene
         
-        offspring.append(child1)
+        offspring[k, :] = child1
         # 确保不会生成过多的子代
-        if len(offspring) < offspring_size[0]:
-            offspring.append(child2)
+        # if len(offspring) < offspring_size[0]:
+        #     offspring.append
+        #     offspring.append(child2)
 
         return offspring
