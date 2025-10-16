@@ -2,6 +2,7 @@
 torch
 torchvision
 timm
+git+https://github.com/openai/CLIP.git
 
 # 科学计算与数据处理
 numpy

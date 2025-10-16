@@ -17,12 +17,15 @@ env/
 *.swo
 
 # 数据集 (通常很大，不应提交)
-data/*
+datasets/*
 !data/.gitkeep
 
 # 实验结果
 results/*
 !results/.gitkeep
+
+# checkpoint
+ckpts/
 
 # 笔记本 checkpoints
 .ipynb_checkpoints/
