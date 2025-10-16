@@ -10,6 +10,8 @@ from tqdm import tqdm # 用于显示进度条，非常推荐
 
 from src.data.patch_manager import PatchManager
 from src.models.vit_evaluator import ViTEvaluator
+from src.models.resnet_evaluator import ResNetEvaluator
+from src.models.clip_evaluator import CLIPEvaluator
 from src.ga.optimizer import GAOptimizer
 from src.utils.imagenet_utils import get_label_from_path # 这是一个你需要创建的辅助函数
 
@@ -54,8 +56,38 @@ def main(args):
         config['output_base_dir'], 
         f"{config['experiment_name']}_{timestamp}"
     )
-    os.makedirs(experiment_output_dir, exist_ok=True)
-    print(f"Experiment results will be saved in: {experiment_output_dir}")
+    # os.makedirs(experiment_output_dir, exist_ok=True)
+    # exp_logger.logger.info(f"Experiment results will be saved in: {experiment_output_dir}")
+    exp_logger = ExperimentLogger(output_dir=experiment_output_dir)
+
+    exp_logger.logger.info(f"Experiment started: {config['experiment_name']}")
+    exp_logger.logger.info(f"Output directory: {experiment_output_dir}")
+
+    # 3. 初始化共享组件 (只需一次)
+    exp_logger.logger.info("Initializing models...")
+
+    EVALUATOR_MAP = {
+        'vit': ViTEvaluator,
+        'resnet': ResNetEvaluator,
+        'clip': CLIPEvaluator,
+        # 未来如果新增 DINOEvaluator，只需在这里加一行
+        # 'dino': DINOEvaluator,
+    }
+    evaluator_name = config['evaluator']
+    evaluator_class = EVALUATOR_MAP.get(evaluator_name)
+    if not evaluator_class:
+        raise ValueError(f"Unknown evaluator type: '{evaluator_name}'. Available options are: {list(EVALUATOR_MAP.keys())}")
+    evaluator_params = {
+        'model_name': config['model_name'],
+        'pretrained': config['pretrained'],
+        'device': config['device'],
+        'ckpt_path': config['ckpt_path'],
+    }
+    evaluator = evaluator_class(**evaluator_params)
+
+    exp_logger.logger.info(f"Using evaluator model: {config['model_name']} (pretrained={config['pretrained']}) on {config['device']} with checkpoint {config['ckpt_path']}")
+
+    patch_manager = PatchManager(evaluator.transform)
 
     # 4. 根据模式执行
     run_mode = args.mode
