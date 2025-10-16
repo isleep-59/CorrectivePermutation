@@ -23,7 +23,18 @@ def run_optimization_on_image(image_path, true_label, image_output_dir, patch_ma
     try:
         exp_logger.logger.info(f"Processing image: {os.path.basename(image_path)}")
         image_pil = Image.open(image_path).convert('RGB')
+        # save original image
+        os.makedirs(image_output_dir, exist_ok=True)
+        image_save_path = os.path.join(image_output_dir, 'original_image.png')
+        exp_logger.save_image(image_pil, image_save_path)
         
+        if wrong_only:
+            image_tensor = patch_manager.preprocess_image(image_pil)
+            is_correct = evaluator.is_prediction_correct(image_tensor, true_label)
+            if is_correct:
+                exp_logger.logger.info(f"Skipping image {os.path.basename(image_path)} as it is already correctly classified.")
+                return
+
         optimizer = GAOptimizer(
             patch_manager=patch_manager,
             evaluator=evaluator,
