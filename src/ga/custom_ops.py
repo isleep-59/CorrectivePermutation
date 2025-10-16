@@ -1,29 +1,30 @@
 # src/ga/custom_ops.py
 
 import numpy as np
+import random
 
 def pmx_crossover(parents, offspring_size, ga_instance):
     """
     Implements the Partially-Mapped Crossover (PMX) for permutation-based chromosomes.
 
     Args:
-        parents (numpy.ndarray): The selected parents for mating.
+        parents (np.ndarray): The selected parents for mating.
         offspring_size (tuple): The size of the offspring to be produced.
         ga_instance: The instance of the pygad.GA class.
 
     Returns:
-        numpy.ndarray: A numpy array of the generated offspring.
+        np.ndarray: A np array of the generated offspring.
     """
 
     if ga_instance.gene_type_single == True:
-        offspring = numpy.empty(offspring_size, dtype=ga_instance.gene_type[0])
+        offspring = np.empty(offspring_size, dtype=ga_instance.gene_type[0])
     else:
-        offspring = numpy.empty(offspring_size, dtype=object)
+        offspring = np.empty(offspring_size, dtype=object)
 
     for k in range(offspring_size[0]):
         if not (ga_instance.crossover_probability is None):
-            probs = numpy.random.random(size=parents.shape[0])
-            indices = list(set(numpy.where(probs <= ga_instance.crossover_probability)[0]))
+            probs = np.random.random(size=parents.shape[0])
+            indices = list(set(np.where(probs <= ga_instance.crossover_probability)[0]))
 
             if len(indices) == 0:
                 offspring[k, :] = parents[k % parents.shape[0], :]
@@ -81,4 +82,4 @@ def pmx_crossover(parents, offspring_size, ga_instance):
         #     offspring.append
         #     offspring.append(child2)
 
-        return offspring
+    return offspring
