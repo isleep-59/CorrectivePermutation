@@ -1,0 +1,46 @@
+# configs/base_experiment.yaml
+
+# General settings (shared by both modes)
+experiment_name: "vit_pretrained_dataset_gen100_sol50_randinit_nonshuffle.yaml" # 用于创建结果文件夹
+model_name: 'deit_base_patch16_224'
+pretrained: True
+ckpt_path: 'ckpts/deit_base_patch16_224-b5f2ef4d.pth'
+device: 'cuda:2'
+evaluator: 'vit'  # 'vit' 或 'resnet'
+wrong_only: False  # 仅对初始分类错误的图片运行优化
+
+# GA parameters (shared by both modes)
+ga_params:
+  num_generations: 100
+  sol_per_pop: 50
+  num_parents_mating: 25
+  crossover_probability: 0.8
+  mutation_probability: 0.8
+  pop_init_type: 'random'  # 'random' 或 'sequential'
+
+
+# -----------------------------------------------------------------
+# Mode 1: Single Image Settings
+single_image_settings:
+  enabled: false # 可选，用于默认模式
+  image_path: './path/to/your/cat_image.jpg'
+  # ImageNet label for "tabby cat". 你需要为你的图片提供正确的标签
+  true_label: 281 
+
+# -----------------------------------------------------------------
+# Mode 2: Dataset Settings
+dataset_settings:
+  enabled: true
+  # 数据集根目录, 假设是ImageNet验证集格式: .../val/n01440764/ILSVRC2012_val_00002138.JPEG
+  dataset_path: './datasets/imagenet/imagenet_1k/val' 
+  # 每次实验要处理的图片数量 (例如, -1 代表全部)
+  num_images_to_process: -1
+  # 是否随机抽取图片
+  shuffle: false
+  # ImageNet的类别映射文件 (从 synset id 'n...' 到 类别索引 0-999)
+  # 如果你的数据集文件夹名就是类别索引，则不需要这个
+  class_mapping_file: './datasets/imagenet/imagenet_1k/val.txt' # 可选
+
+# -----------------------------------------------------------------
+# Output settings
+output_base_dir: './results/pps'
